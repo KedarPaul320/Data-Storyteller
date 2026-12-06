@@ -331,6 +331,10 @@ select {
   border-bottom: 1px solid var(--border-hairline);
 }
 
+.panel-header > * {
+  min-width: 0;
+}
+
 .panel-title {
   font-size: 16px;
   font-weight: 700;
@@ -455,8 +459,60 @@ select {
 
 .upload-panel {
   width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
+}
+
+.upload-panel .panel-header {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.resume-session-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+  width: fit-content;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(29, 78, 216, 0.22);
+  background: #f5f9ff;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition:
+    background-color 150ms var(--ease-snappy),
+    border-color 150ms var(--ease-snappy),
+    color 150ms var(--ease-snappy);
+}
+
+.resume-session-link:hover {
+  background: #eaf2ff;
+  border-color: rgba(29, 78, 216, 0.42);
+  color: var(--brand-navy);
+  text-decoration: none;
+}
+
+.resume-session-prefix {
+  flex-shrink: 0;
+}
+
+.resume-session-filename {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resume-session-arrow {
+  flex-shrink: 0;
+  opacity: 0.78;
 }
 
 .upload-form {
@@ -3074,7 +3130,8 @@ body.high-contrast {
 body.high-contrast .panel,
 body.high-contrast .btn-secondary,
 body.high-contrast .select-input,
-body.high-contrast .text-input {
+body.high-contrast .text-input,
+body.high-contrast .resume-session-link {
   border-width: 2px;
   border-color: #000000;
 }

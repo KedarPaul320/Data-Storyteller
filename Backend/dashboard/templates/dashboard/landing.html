@@ -110,8 +110,14 @@
             </p>
           </div>
           {% if active_session %}
-          <a href="{% url 'dashboard' %}" class="text-link">
-            Resume {{ active_session.original_name|default:active_session.filename }}
+          <a
+            href="{% url 'dashboard' %}"
+            class="resume-session-link"
+            title="Resume {{ active_session.original_name|default:active_session.filename }}"
+          >
+            <span class="resume-session-prefix">Resume</span>
+            <span class="resume-session-filename">{{ active_session.original_name|default:active_session.filename }}</span>
+            <span class="resume-session-arrow" aria-hidden="true">→</span>
           </a>
           {% endif %}
         </div>

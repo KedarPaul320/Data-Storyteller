@@ -78,7 +78,21 @@ from dashboard.story_store import (
     update_workspace_lineage,
 )
 
-MEDIA_ROOT = BASE_DIR / "media"
+import tempfile
+
+def _resolve_media_root() -> Path:
+    preferred = BASE_DIR / "media"
+    try:
+        preferred.mkdir(parents=True, exist_ok=True)
+        if os.access(preferred, os.W_OK):
+            return preferred
+    except OSError:
+        pass
+    fallback = Path(tempfile.gettempdir()) / "data-storyteller-media"
+    fallback.mkdir(parents=True, exist_ok=True)
+    return fallback
+
+MEDIA_ROOT = _resolve_media_root()
 STATIC_ROOT = BASE_DIR / "dashboard" / "static"
 
 
@@ -708,7 +722,12 @@ def render_landing_html(csrf_token: str, active_session: dict | None) -> str:
     resume_link = ""
     if active_session:
         name = active_session.get("original_name") or active_session.get("filename", "")
-        resume_link = f'<a href="/dashboard/" class="text-link">Resume {e(name)}</a>'
+        resume_link = (
+            f'<a href="/dashboard/" class="resume-session-link" title="Resume {e(name)}">'
+            f'<span class="resume-session-prefix">Resume</span>'
+            f'<span class="resume-session-filename">{e(name)}</span>'
+            f'<span class="resume-session-arrow" aria-hidden="true">→</span></a>'
+        )
 
     sample_items_html = "".join(
         f"""
