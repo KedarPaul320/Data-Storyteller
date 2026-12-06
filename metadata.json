@@ -1,0 +1,8 @@
+{
+  "name": "Data Storyteller",
+  "description": "Python Data Storytelling platform with multi-source connectors, data prep, interactive Plotly charts, annotations, AI Q&A, audience profiles, ethics & integrity checks, governance, and impact tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

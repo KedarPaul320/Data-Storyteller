@@ -1,0 +1,190 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+
+{% block title %}{{ story.title }} — Data Storyteller{% endblock %}
+{% block body_class %}{% if is_embed %}page-story-embed{% else %}page-story-reader{% endif %}{% endblock %}
+
+{% block head %}
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+{% endblock %}
+
+{% block content %}
+<div class="reader-shell{% if is_embed %} is-embed{% endif %}">
+  {% if not is_embed %}
+  <header class="topbar">
+    <a href="{% url 'landing' %}" class="brand-wordmark">
+      <img
+        src="{% static 'dashboard/favicon.svg' %}"
+        alt="Data Storyteller mark"
+        class="brand-icon"
+        width="28"
+        height="28"
+      />
+      <span>Data Storyteller</span>
+    </a>
+
+    <div class="reader-header-meta">
+      <span class="reader-source-label">Live Dataset: {{ story.original_name }}</span>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" id="contrast-toggle-btn" class="btn btn-secondary btn-sm" aria-pressed="false">
+        Contrast
+      </button>
+      <a href="/dashboard/?file={{ story.filename|urlencode }}" class="btn btn-primary btn-sm">
+        Explore in Dashboard
+      </a>
+    </div>
+  </header>
+  {% endif %}
+
+  <main id="main-content" class="reader-main">
+    <section class="reader-hero">
+      <div>
+        <p class="dataset-eyebrow">Published Data Story</p>
+        <h1 class="reader-title">{{ story.title }}</h1>
+        {% if story.subtitle %}
+        <p class="reader-subtitle">{{ story.subtitle }}</p>
+        {% endif %}
+      </div>
+      <div class="reader-controls">
+        <span id="reader-progress" class="reader-progress tabular-num">Slide 1 of {{ story.slides|length }}</span>
+        <div class="reader-nav-group">
+          <button type="button" id="reader-prev-btn" class="btn btn-secondary btn-sm">Previous</button>
+          <button type="button" id="reader-next-btn" class="btn btn-primary btn-sm">Next Slide</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="reader-slide-tabs" class="reader-slide-tabs" role="tablist" aria-label="Story slides"></div>
+
+    <section class="panel reader-stage-panel" aria-live="polite">
+      <div class="panel-header reader-slide-header">
+        <div>
+          <h2 id="reader-slide-title" class="panel-title">Loading slide...</h2>
+          <p id="reader-slide-meta" class="panel-description tabular-num"></p>
+        </div>
+        <span id="reader-slide-lens" class="reader-lens-label"></span>
+      </div>
+
+      <div class="reader-stage-body">
+        <div class="reader-chart-wrap">
+          <div id="reader-chart-loading" class="chart-skeleton">
+            <div class="skeleton-bars">
+              <span class="skeleton-bar" style="height: 45%"></span>
+              <span class="skeleton-bar" style="height: 78%"></span>
+              <span class="skeleton-bar" style="height: 60%"></span>
+              <span class="skeleton-bar" style="height: 85%"></span>
+            </div>
+            <p class="state-caption">Loading live chart from dataset...</p>
+          </div>
+          <div id="reader-chart-error" class="chart-state-box" role="alert" hidden>
+            <p class="state-title">Unable to load slide chart</p>
+            <p id="reader-chart-error-msg" class="state-caption"></p>
+          </div>
+          <div id="reader-plotly-chart" class="plotly-canvas" hidden></div>
+        </div>
+
+        <div class="reader-narrative-band">
+          <p id="reader-headline" class="story-headline"></p>
+          <div class="story-arc-grid">
+            <div class="story-beat">
+              <p class="story-beat-label"><span class="story-beat-num tabular-num">01.</span> Signal</p>
+              <p id="reader-signal" class="story-beat-copy"></p>
+            </div>
+            <div class="story-beat">
+              <p class="story-beat-label"><span class="story-beat-num tabular-num">02.</span> Tension &amp; Context</p>
+              <p id="reader-tension" class="story-beat-copy"></p>
+            </div>
+            <div class="story-beat">
+              <p class="story-beat-label"><span class="story-beat-num tabular-num">03.</span> So What &amp; Next Action</p>
+              <p id="reader-action" class="story-beat-copy"></p>
+            </div>
+          </div>
+          <div id="reader-note-box" class="reader-note-box" hidden>
+            <p class="reader-note-label">Author Note</p>
+            <p id="reader-note-text" class="story-beat-copy"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {% if not is_embed and glossary_items %}
+    <section class="panel reader-glossary-panel" aria-labelledby="reader-glossary-title">
+      <div class="panel-header">
+        <div>
+          <h2 id="reader-glossary-title" class="panel-title">Data Glossary</h2>
+          <p class="panel-description">Key definitions and formulas referenced in this story</p>
+        </div>
+      </div>
+      <dl class="reader-glossary-grid">
+        {% for col, item in glossary_items %}
+        <div class="reader-glossary-item">
+          <dt class="glossary-term">{{ col }}</dt>
+          <dd class="glossary-def">{{ item.definition }}</dd>
+          {% if item.formula %}
+          <dd class="glossary-formula tabular-num">{{ item.formula }}</dd>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </dl>
+    </section>
+    {% endif %}
+
+    {% if not is_embed %}
+    {% if ethics_notes.source_citation or ethics_notes.collection_period or ethics_notes.limitations or ethics_notes.bias_notes or lineage.source_type %}
+    <section class="panel reader-glossary-panel" aria-labelledby="reader-ethics-title">
+      <div class="panel-header">
+        <div>
+          <h2 id="reader-ethics-title" class="panel-title">Source Notes &amp; Transparency</h2>
+          <p class="panel-description">Dataset provenance, limitations, and methodology context</p>
+        </div>
+      </div>
+      <dl class="reader-glossary-grid">
+        {% if ethics_notes.source_citation %}
+        <div class="reader-glossary-item"><dt class="glossary-term">Source Citation</dt><dd class="glossary-def">{{ ethics_notes.source_citation }}</dd></div>
+        {% endif %}
+        {% if ethics_notes.collection_period %}
+        <div class="reader-glossary-item"><dt class="glossary-term">Collection Period</dt><dd class="glossary-def">{{ ethics_notes.collection_period }}</dd></div>
+        {% endif %}
+        {% if ethics_notes.limitations %}
+        <div class="reader-glossary-item"><dt class="glossary-term">Known Limitations</dt><dd class="glossary-def">{{ ethics_notes.limitations }}</dd></div>
+        {% endif %}
+        {% if ethics_notes.bias_notes %}
+        <div class="reader-glossary-item"><dt class="glossary-term">Bias &amp; Sampling Notes</dt><dd class="glossary-def">{{ ethics_notes.bias_notes }}</dd></div>
+        {% endif %}
+        {% if lineage.source_type %}
+        <div class="reader-glossary-item"><dt class="glossary-term">Provenance</dt><dd class="glossary-def tabular-num">{{ lineage.source_type }}</dd></div>
+        {% endif %}
+      </dl>
+    </section>
+    {% endif %}
+
+    <section class="panel reader-feedback-panel" aria-labelledby="reader-feedback-title">
+      <div class="panel-header">
+        <div>
+          <h2 id="reader-feedback-title" class="panel-title">Reader Feedback</h2>
+          <p class="panel-description">Let the story author know if these insights were clear and actionable</p>
+        </div>
+      </div>
+      <form id="reader-feedback-form" class="reader-feedback-form" novalidate>
+        <div class="feedback-sentiment-group" role="group" aria-label="Story clarity rating">
+          <button type="button" class="btn btn-secondary btn-sm feedback-choice is-active" data-feedback-sentiment="helpful" aria-pressed="true">Clear &amp; Actionable</button>
+          <button type="button" class="btn btn-secondary btn-sm feedback-choice" data-feedback-sentiment="needs_context" aria-pressed="false">Needs More Context</button>
+        </div>
+        <input id="reader-feedback-name" type="text" class="text-input select-studio" placeholder="Your name (optional)" maxlength="60" />
+        <input id="reader-feedback-comment" type="text" class="text-input select-studio" placeholder="Optional takeaway, question, or decision triggered by this story..." maxlength="600" />
+        <button type="submit" id="reader-feedback-submit" class="btn btn-primary btn-sm">Submit Feedback</button>
+        <span id="reader-feedback-status" class="deck-status-msg" role="status" aria-live="polite"></span>
+      </form>
+    </section>
+    {% endif %}
+  </main>
+</div>
+
+{{ story_payload|json_script:"story-reader-config" }}
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'dashboard/story_reader.js' %}" defer></script>
+{% endblock %}

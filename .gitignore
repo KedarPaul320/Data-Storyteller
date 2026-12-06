@@ -1,0 +1,91 @@
+# =============================================================================
+# Environment & Secrets
+# =============================================================================
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!Backend/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+service-account*.json
+local_settings.py
+
+# =============================================================================
+# Python Bytecode, Packaging, Testing & Caches
+# =============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+develop-eggs/
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# =============================================================================
+# Virtual Environments
+# =============================================================================
+.venv/
+venv/
+env/
+ENV/
+
+# =============================================================================
+# Databases, User Uploads & Django Runtime Artifacts
+# =============================================================================
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+Backend/db.sqlite3
+media/
+Backend/media/
+uploads/
+staticfiles/
+Backend/staticfiles/
+
+# =============================================================================
+# Node Dependencies & Logs
+# =============================================================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+logs/
+
+# =============================================================================
+# OS, Editor & Platform Temporary Files
+# =============================================================================
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.aistudio/
+public/assets/aistudio/

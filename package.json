@@ -1,0 +1,12 @@
+{
+  "name": "data-storyteller",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Python Data Storyteller web application launcher for port 3000",
+  "scripts": {
+    "dev": "python3 Backend/preview_server.py",
+    "start": "python3 Backend/preview_server.py",
+    "build": "python3 -m py_compile Backend/preview_server.py Backend/manage.py Backend/core/settings.py Backend/core/urls.py Backend/dashboard/urls.py Backend/dashboard/page_urls.py Backend/dashboard/views.py Backend/dashboard/page_views.py Backend/dashboard/pandas_utils.py Backend/dashboard/chart_generator.py Backend/dashboard/story_store.py Backend/dashboard/ai_service.py Backend/dashboard/tests.py",
+    "lint": "python3 -m py_compile Backend/preview_server.py Backend/dashboard/story_store.py Backend/dashboard/ai_service.py && node --check Backend/dashboard/static/dashboard/upload.js && node --check Backend/dashboard/static/dashboard/dashboard.js && node --check Backend/dashboard/static/dashboard/story_reader.js"
+  }
+}
