@@ -29,8 +29,10 @@ import mimetypes
 import os
 import re
 import secrets
+import signal
 import statistics
 import sys
+import threading
 import uuid
 import xml.etree.ElementTree as ET
 import zipfile
@@ -2248,9 +2250,37 @@ class DataStorytellerHandler(BaseHTTPRequestHandler):
         prepared_records, prep_stats = apply_data_prep(raw_records, columns, numeric_cols, prep_cfg)
         return columns, prepared_records, metadata, prep_stats
 
+    def do_HEAD(self) -> None:
+        parsed = urlparse(self.path)
+        path = parsed.path
+        if path in ("/health", "/healthz"):
+            body = b'{"status":"ok"}'
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            return
+        if path in ("/", "/dashboard", "/dashboard/"):
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            return
+        self.send_response(HTTPStatus.OK)
+        self.end_headers()
+
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
         path = parsed.path
+
+        if path in ("/health", "/healthz"):
+            body = json.dumps({"status": "ok"}).encode("utf-8")
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+            return
 
         if path.startswith("/static/"):
             rel = path[len("/static/"):]
@@ -3231,9 +3261,27 @@ class DataStorytellerHandler(BaseHTTPRequestHandler):
             self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)}, sid, is_new)
 
 
+class ReusableThreadingHTTPServer(ThreadingHTTPServer):
+    allow_reuse_address = True
+    daemon_threads = True
+
+
 def main() -> None:
+    if os.environ.get("DATA_STORYTELLER_CHECK_ONLY") == "1":
+        print("Python server syntax and module check passed.", flush=True)
+        return
+
     MEDIA_ROOT.mkdir(parents=True, exist_ok=True)
-    server = ThreadingHTTPServer((HOST, PORT), DataStorytellerHandler)
+    server = ReusableThreadingHTTPServer((HOST, PORT), DataStorytellerHandler)
+
+    def _shutdown_handler(_signum, _frame):
+        threading.Thread(target=server.shutdown, daemon=True).start()
+
+    try:
+        signal.signal(signal.SIGTERM, _shutdown_handler)
+    except (ValueError, OSError):
+        pass
+
     print(f"Data Storyteller Python server listening on http://{HOST}:{PORT}", flush=True)
     try:
         server.serve_forever()

@@ -3,12 +3,15 @@ from django.urls import path
 from .page_views import (
     clear_session_view,
     dashboard_view,
+    health_check_view,
     landing_view,
     story_embed_view,
     story_reader_view,
 )
 
 urlpatterns = [
+    path("health", health_check_view, name="health"),
+    path("healthz", health_check_view, name="healthz"),
     path("", landing_view, name="landing"),
     path("dashboard/", dashboard_view, name="dashboard"),
     path("story/<str:story_id>/", story_reader_view, name="story-reader"),

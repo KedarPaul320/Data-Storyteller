@@ -2,12 +2,11 @@
   "name": "data-storyteller",
   "version": "0.2.0",
   "private": true,
-  "type": "module",
-  "description": "Data Storyteller web application server for port 3000",
+  "description": "Pure-Python Data Storyteller web application server for port 3000",
   "scripts": {
-    "dev": "node server.ts",
-    "start": "node server.ts",
-    "build": "DATA_STORYTELLER_CHECK_ONLY=1 node server.ts",
-    "lint": "DATA_STORYTELLER_CHECK_ONLY=1 node server.ts && node --check Backend/dashboard/static/dashboard/upload.js && node --check Backend/dashboard/static/dashboard/dashboard.js && node --check Backend/dashboard/static/dashboard/story_reader.js"
+    "dev": "python3 Backend/preview_server.py",
+    "start": "python3 Backend/preview_server.py",
+    "build": "python3 -m compileall -q Backend/core Backend/dashboard Backend/preview_server.py Backend/main.py Backend/manage.py && DATA_STORYTELLER_CHECK_ONLY=1 python3 Backend/preview_server.py",
+    "lint": "python3 -m compileall -q -f Backend/core Backend/dashboard Backend/preview_server.py Backend/main.py Backend/manage.py && DATA_STORYTELLER_CHECK_ONLY=1 python3 Backend/preview_server.py"
   }
 }

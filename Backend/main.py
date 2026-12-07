@@ -1,5 +1,4 @@
-def main():
-    print("Hello from backend!")
+from preview_server import main
 
 
 if __name__ == "__main__":

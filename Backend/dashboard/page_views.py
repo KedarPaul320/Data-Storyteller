@@ -1,5 +1,6 @@
 import os
 
+from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_GET, require_POST
 
@@ -15,6 +16,12 @@ CHART_TYPE_OPTIONS = [
     {"value": "box", "label": "Box", "description": "Show distribution and outliers"},
     {"value": "histogram", "label": "Histogram", "description": "Show frequency distribution"},
 ]
+
+
+@require_GET
+def health_check_view(_request):
+    """Lightweight health check endpoint."""
+    return JsonResponse({"status": "ok"})
 
 
 def _get_valid_session(request) -> dict | None:
