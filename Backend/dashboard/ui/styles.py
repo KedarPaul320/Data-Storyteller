@@ -1,4 +1,8 @@
-:root {
+"""Custom Data Storyteller design system and layout stylesheet served from Python."""
+
+from __future__ import annotations
+
+STYLESHEET: str = """:root {
   --bg-canvas: #f5f7fb;
   --bg-surface: #ffffff;
   --bg-sidebar: #f8fafd;
@@ -3797,3 +3801,4 @@ body.high-contrast .ai-response-box {
 }
 
 
+"""

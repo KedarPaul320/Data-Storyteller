@@ -1,4 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+"""Vector SVG brand mark and icons served dynamically by the Python UI layer."""
+
+from __future__ import annotations
+
+FAVICON_SVG: str = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
 	<rect width="256" height="256" rx="52" fill="#F7F2EA"/>
 	<circle cx="53" cy="103" r="10" fill="#111943"/>
 	<circle cx="69" cy="82" r="12" fill="#111943"/>
@@ -11,3 +15,4 @@
 	<circle cx="194" cy="85" r="6" fill="#EF4444"/>
 	<circle cx="198" cy="103" r="4" fill="#111943"/>
 </svg>
+"""

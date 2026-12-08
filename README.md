@@ -182,8 +182,7 @@ Edit `Backend/.env` with your local values (**never commit `.env` to Git**):
         ├── page_views.py & page_urls.py # Web routes (/, /dashboard/, /story/<id>/, /embed/<id>/)
         ├── views.py & urls.py          # DRF REST API routes
         ├── tests.py                    # Django test suite
-        ├── templates/dashboard/        # Base, Landing, Dashboard & Story Reader HTML templates
-        └── static/dashboard/           # CSS, SVG icons & vanilla JS modules
+        └── ui/                         # 100% Python UI layer (pages, styles, SVG & controllers)
 ```
 
 ---

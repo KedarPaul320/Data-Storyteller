@@ -1,4 +1,8 @@
-(function () {
+"""Client-side published story reader and embed controller served dynamically from Python."""
+
+from __future__ import annotations
+
+STORY_READER_CLIENT_SCRIPT: str = """(function () {
   // High-contrast accessibility preference
   const contrastBtn = document.getElementById("contrast-toggle-btn");
   function applyContrast(enabled) {
@@ -386,3 +390,4 @@
 
   showSlide(0);
 })();
+"""
