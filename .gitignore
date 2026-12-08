@@ -88,4 +88,5 @@ Desktop.ini
 *.swo
 *~
 .aistudio/
+.playwright-cli/
 public/assets/aistudio/

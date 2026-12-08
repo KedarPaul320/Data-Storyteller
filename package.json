@@ -4,9 +4,9 @@
   "private": true,
   "description": "Pure-Python Data Storyteller web application server for port 3000",
   "scripts": {
-    "dev": "python3 Backend/preview_server.py",
-    "start": "python3 Backend/preview_server.py",
-    "build": "python3 -m compileall -q Backend/core Backend/dashboard Backend/preview_server.py Backend/main.py Backend/manage.py && DATA_STORYTELLER_CHECK_ONLY=1 python3 Backend/preview_server.py",
-    "lint": "python3 -m compileall -q -f Backend/core Backend/dashboard Backend/preview_server.py Backend/main.py Backend/manage.py && DATA_STORYTELLER_CHECK_ONLY=1 python3 Backend/preview_server.py"
+    "dev": "python3 -B Backend/preview_server.py",
+    "start": "python3 -B Backend/preview_server.py",
+    "build": "python3 -B -c \"import ast, pathlib; files = sorted(pathlib.Path('Backend').rglob('*.py')); [ast.parse(p.read_text(encoding='utf-8'), filename=str(p)) for p in files]; print(f'Verified {len(files)} Python modules.')\" && DATA_STORYTELLER_CHECK_ONLY=1 python3 -B Backend/preview_server.py",
+    "lint": "python3 -B -c \"import ast, pathlib; files = sorted(pathlib.Path('Backend').rglob('*.py')); [ast.parse(p.read_text(encoding='utf-8'), filename=str(p)) for p in files]; print(f'Linted {len(files)} Python modules.')\" && DATA_STORYTELLER_CHECK_ONLY=1 python3 -B Backend/preview_server.py"
   }
 }

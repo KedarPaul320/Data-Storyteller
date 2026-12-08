@@ -162,11 +162,12 @@ Edit `Backend/.env` with your local values (**never commit `.env` to Git**):
 
 ```text
 .
-├── .gitignore                          # Excludes .env, db.sqlite3, media uploads, caches & node_modules
-├── package.json                        # Convenience scripts (dev, build, lint)
+├── .gitignore                          # Excludes .env, db.sqlite3, media uploads, caches & temp artifacts
+├── package.json                        # Convenience scripts (dev, start, build, lint)
 ├── README.md
 └── Backend/
     ├── .env.example                    # Environment variable template
+    ├── .python-version                 # Target Python version
     ├── requirements.txt                # Pip requirements for Django mode
     ├── pyproject.toml                  # Python project metadata & dependencies
     ├── manage.py                       # Django CLI entry point
